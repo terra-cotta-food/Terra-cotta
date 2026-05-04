@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terra Cotta — Italian Restaurant, Tangier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --terracotta: #C1694F;
+    --terracotta-dark: #8B3D26;
+    --terracotta-light: #E8C4B0;
+    --cream: #FAF6F0;
+    --cream-dark: #F0E8DC;
+    --dark: #1A120B;
+    --text: #3D2B1F;
+    --muted: #7A5C4E;
+    --gold: #C9A96E;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: transparent;
+    transition: background 0.4s, backdrop-filter 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(26,18,11,0.92);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 600; letter-spacing: 0.1em;
+    color: var(--cream); text-decoration: none;
+  }
+  .nav-logo span { color: var(--terracotta-light); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(250,246,240,0.8); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--terracotta-light); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--dark);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, #3D1F0E 0%, #1A120B 60%, #0A0604 100%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: repeating-linear-gradient(45deg, var(--terracotta) 0, var(--terracotta) 1px, transparent 0, transparent 50%);
+    background-size: 30px 30px;
+    animation: patternShift 20s linear infinite;
+  }
+  @keyframes patternShift { to { background-position: 60px 60px; } }
+
+  .hero-accent {
+    position: absolute; right: -80px; top: 50%; transform: translateY(-50%);
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(193,105,79,0.15) 0%, transparent 70%);
+    animation: pulse 4s ease-in-out infinite alternate;
+  }
+  @keyframes pulse { to { transform: translateY(-50%) scale(1.1); opacity: 0.7; } }
+
+  .hero-lines {
+    position: absolute; left: 10%; top: 50%; transform: translateY(-50%);
+    display: flex; gap: 6px;
+  }
+  .hero-line {
+    width: 3px; background: var(--terracotta);
+    animation: lineGrow 1.5s ease forwards;
+    opacity: 0;
+  }
+  .hero-line:nth-child(1) { height: 60px; animation-delay: 0.3s; }
+  .hero-line:nth-child(2) { height: 90px; animation-delay: 0.5s; }
+  .hero-line:nth-child(3) { height: 60px; animation-delay: 0.7s; }
+  @keyframes lineGrow { from { height: 0; opacity: 0; } to { opacity: 1; } }
+
+  .hero-content {
+    position: relative; text-align: center;
+    animation: fadeUp 1.2s ease forwards;
+    opacity: 0;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--terracotta-light); margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 10vw, 8rem); font-weight: 300; line-height: 0.9;
+    color: var(--cream); letter-spacing: -0.01em;
+    margin-bottom: 0.2em;
+  }
+  .hero-title em { font-style: italic; color: var(--terracotta-light); }
+  .hero-subtitle {
+    font-size: 0.7rem; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 3rem;
+  }
+  .hero-cta {
+    display: inline-block; padding: 0.9rem 2.5rem;
+    border: 1px solid var(--terracotta); color: var(--cream);
+    text-decoration: none; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    transition: background 0.3s, color 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .hero-cta::before {
+    content: ''; position: absolute; inset: 0; background: var(--terracotta);
+    transform: translateX(-100%); transition: transform 0.3s;
+  }
+  .hero-cta:hover::before { transform: translateX(0); }
+  .hero-cta span { position: relative; }
+
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    color: var(--muted); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    animation: fadeIn 2s 1.5s forwards; opacity: 0;
+  }
+  @keyframes fadeIn { to { opacity: 1; } }
+  .scroll-line {
+    width: 1px; height: 50px; background: linear-gradient(to bottom, var(--terracotta), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* SECTIONS */
+  section { padding: 8rem 0; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 3rem; }
+  .section-label {
+    font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--terracotta); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--terracotta-light); max-width: 60px; }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 300; line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ABOUT */
+  .about { background: var(--dark); color: var(--cream); }
+  .about .section-label { color: var(--terracotta-light); }
+  .about .section-label::after { background: rgba(232,196,176,0.3); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  }
+  .about-text p {
+    font-size: 1.05rem; line-height: 1.9; color: rgba(250,246,240,0.7);
+    margin-bottom: 1.5rem;
+  }
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem;
+  }
+  .stat {
+    border-top: 1px solid rgba(193,105,79,0.3); padding-top: 1.5rem;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; font-weight: 300; color: var(--terracotta-light);
+    display: block;
+  }
+  .stat-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+
+  .about-visual {
+    position: relative; display: flex; align-items: center; justify-content: center;
+  }
+  .about-circle {
+    width: 380px; height: 380px; border-radius: 50%;
+    border: 1px solid rgba(193,105,79,0.2);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    animation: rotateSlow 30s linear infinite;
+  }
+  @keyframes rotateSlow { to { transform: rotate(360deg); } }
+  .about-circle-inner {
+    width: 280px; height: 280px; border-radius: 50%;
+    background: rgba(193,105,79,0.08);
+    border: 1px solid rgba(193,105,79,0.15);
+    display: flex; align-items: center; justify-content: center;
+    animation: rotateSlow 30s linear infinite reverse;
+  }
+  .about-logo-big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--terracotta-light); text-align: center;
+    animation: rotateSlow 30s linear infinite;
+  }
+  .about-dot {
+    position: absolute; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--terracotta);
+  }
+  .about-dot:nth-child(1) { top: -4px; left: 50%; transform: translateX(-50%); }
+  .about-dot:nth-child(2) { bottom: -4px; left: 50%; transform: translateX(-50%); }
+  .about-dot:nth-child(3) { left: -4px; top: 50%; transform: translateY(-50%); }
+  .about-dot:nth-child(4) { right: -4px; top: 50%; transform: translateY(-50%); }
+
+  /* MENU NAV */
+  .menu-section { background: var(--cream); }
+  .menu-tabs {
+    display: flex; gap: 0; margin-bottom: 4rem;
+    border-bottom: 1px solid var(--terracotta-light);
+    overflow-x: auto;
+  }
+  .menu-tab {
+    padding: 0.8rem 1.8rem; font-size: 0.7rem; letter-spacing: 0.2em;
+    text-transform: uppercase; background: none; border: none; cursor: pointer;
+    color: var(--muted); transition: all 0.3s; white-space: nowrap;
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+  }
+  .menu-tab.active { color: var(--terracotta); border-bottom-color: var(--terracotta); }
+  .menu-tab:hover { color: var(--terracotta); }
+
+  .menu-panel { display: none; animation: fadeIn 0.4s ease; }
+  .menu-panel.active { display: block; }
+
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0; }
+  .menu-category { padding: 2.5rem 0; border-bottom: 1px solid var(--cream-dark); }
+  .menu-category:last-child { border-bottom: none; }
+  .menu-category-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 400; color: var(--terracotta-dark);
+    margin-bottom: 1.5rem; letter-spacing: 0.05em;
+  }
+  .menu-item {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 0.8rem 0; border-bottom: 1px solid rgba(0,0,0,0.04);
+    gap: 1rem;
+    transition: all 0.2s;
+  }
+  .menu-item:hover { transform: translateX(4px); }
+  .menu-item:last-child { border-bottom: none; }
+  .item-info { flex: 1; }
+  .item-name { font-weight: 500; font-size: 0.9rem; margin-bottom: 0.2rem; }
+  .item-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+  .item-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 400; color: var(--terracotta);
+    white-space: nowrap;
+  }
+
+  /* BREAKFAST */
+  .breakfast-intro { font-size: 0.8rem; color: var(--muted); margin-bottom: 2rem; font-style: italic; }
+
+  /* INFO */
+  .info-section { background: var(--dark); color: var(--cream); }
+  .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4rem; }
+  .info-card { }
+  .info-icon {
+    width: 40px; height: 40px; border: 1px solid rgba(193,105,79,0.3);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem; font-size: 1rem;
+  }
+  .info-card h3 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 300;
+    color: var(--terracotta-light); margin-bottom: 1rem;
+  }
+  .info-card p, .info-card address {
+    font-size: 0.88rem; color: rgba(250,246,240,0.6); line-height: 1.9;
+    font-style: normal;
+  }
+  .hours-row { display: flex; justify-content: space-between; font-size: 0.85rem; padding: 0.4rem 0; }
+  .hours-day { color: rgba(250,246,240,0.5); }
+  .hours-time { color: rgba(250,246,240,0.8); }
+
+  /* FOOTER */
+  footer {
+    background: #0A0604; padding: 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    color: var(--muted); font-size: 0.75rem; letter-spacing: 0.1em;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 300;
+    color: var(--cream);
+  }
+  .footer-logo span { color: var(--terracotta); }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .container { padding: 0 1.5rem; }
+    .about-grid, .info-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .about-circle { width: 260px; height: 260px; }
+    .about-circle-inner { width: 180px; height: 180px; }
+    section { padding: 5rem 0; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#"><span>Terra</span> Cotta</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#breakfast">Breakfast</a></li>
+    <li><a href="#drinks">Drinks</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-lines">
+    <div class="hero-line"></div>
+    <div class="hero-line"></div>
+    <div class="hero-line"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Italian Restaurant · Tangier</p>
+    <h1 class="hero-title">Terra<br><em>Cotta</em></h1>
+    <p class="hero-subtitle">Authentic Italian Cuisine</p>
+    <a class="hero-cta" href="#menu"><span>Explore the Menu</span></a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="section-label">Our Story</p>
+        <h2 class="section-title" style="color:var(--cream)">Where Italy<br>meets <em style="font-style:italic;color:var(--terracotta-light)">Tangier</em></h2>
+        <p>Terra Cotta brings the warmth and authenticity of Italian cuisine to the heart of Tangier. From handcrafted pastas to stone-baked pizzas, every dish celebrates the timeless traditions of Italian cooking.</p>
+        <p>Our kitchen sources the finest ingredients to craft menus that honor classic recipes while embracing the vibrant flavors of the Mediterranean.</p>
+        <div class="about-stats">
+          <div class="stat">
+            <span class="stat-num">30+</span>
+            <span class="stat-label">Pizza Varieties</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">20+</span>
+            <span class="stat-label">Pasta Dishes</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">7</span>
+            <span class="stat-label">Days a Week</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">8</span>
+            <span class="stat-label">Breakfast Menus</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="about-circle">
+          <div class="about-dot"></div>
+          <div class="about-dot"></div>
+          <div class="about-dot"></div>
+          <div class="about-dot"></div>
+          <div class="about-circle-inner">
+            <div class="about-logo-big">Terra<br>Cotta</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">À la Carte</p>
+      <h2 class="section-title">Our Menu</h2>
+    </div>
+    <div class="menu-tabs">
+      <button class="menu-tab active" onclick="showPanel('antipasti')">Antipasti & Pasta</button>
+      <button class="menu-tab" onclick="showPanel('pizze')">Pizze</button>
+      <button class="menu-tab" onclick="showPanel('secondi')">Secondi & Risotti</button>
+      <button class="menu-tab" onclick="showPanel('dolci')">Dolci & Extras</button>
+    </div>
+
+    <!-- ANTIPASTI & PASTA -->
+    <div class="menu-panel active" id="panel-antipasti">
+      <div class="menu-grid">
+        <div>
+          <div class="menu-category">
+            <h3 class="menu-category-title">Antipasti</h3>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Zuppa di Zucca</div><div class="item-desc">Polpa, Crème fraîche, Crème cheese</div></div><div class="item-price">49</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Insalata Caprice</div><div class="item-desc">Fromage Mozzarella Bufala, Tomates, Vinaigre balsamique, Roquette, Sauce Pesto</div></div><div class="item-price">59</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Insalata Greca</div><div class="item-desc">Salade rouge, Fromage feta, Tomates cerises, Citrus, Orange, Huile d'olive, Vinaigre de framboises, Olives mixtes, Oignons</div></div><div class="item-price">65</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Gourmande</div><div class="item-desc">Riz, Anchois, Tomates cerises, Salade rouge, Roquette, Œufs de caille, Oignons, Vinaigre de framboises, Vinaigre de Mets</div></div><div class="item-price">69</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Millefoglie di Melanzane</div><div class="item-desc">Aubergines, Courgettes, Fromage Mozzarella, Roquette, Champignons, Sauce Pesto</div></div><div class="item-price">79</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Stracciatella</div><div class="item-desc">Fromage Stracciatella, Tomates, Roquette, Sauce Pesto</div></div><div class="item-price">95</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Carpaccio di Polpo</div><div class="item-desc">Poulpe, Tomate Cerise, Roquette, Sauce Pesto</div></div><div class="item-price">120</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="menu-category">
+            <h3 class="menu-category-title">Pasta</h3>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Linguini al Pomodoro</div><div class="item-desc">Sauce tomate, Parmesan</div></div><div class="item-price">75</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Linguini Arrabiata 🌶</div><div class="item-desc">Sauce tomate, Piment rouge, Parmesan</div></div><div class="item-price">79</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Tagliatelle Verdure Grigliate</div><div class="item-desc">Sauce Pesto, Aubergines, Courgettes, Poivrons</div></div><div class="item-price">79</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Penne Quattro Formaggi</div><div class="item-desc">Sauce blanche, Ricotta fumée, Fromage Bleu, Parmesan, Mozzarella</div></div><div class="item-price">89</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Tagliatelles Carbonara</div><div class="item-desc">Sauce blanche, Jambon de Dinde, Parmesan</div></div><div class="item-price">89</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Rigatoni Bolognese</div><div class="item-desc">Sauce tomate, Viande hachée, Parmesan</div></div><div class="item-price">89</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Penne Pollo e Funghi</div><div class="item-desc">Sauce blanche, Poulet, Champignons, Parmesan</div></div><div class="item-price">109</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Penne Crema al Tartufo</div><div class="item-desc">Gnocchi, Sauce blanche, Champignons, Parmesan</div></div><div class="item-price">115</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Pasta Nera Gambas</div><div class="item-desc">Pâte noire, Sauce blanche, Parmesan, Gambas, Bisque</div></div><div class="item-price">115</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Spaghetti Frutti di Mare</div><div class="item-desc">Sauce blanche, Bisque, Calamars, Gambas, Moules, Parmesan</div></div><div class="item-price">125</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Ravioli di Melanzane</div><div class="item-desc">Sauce tomate, Tartufato, Quenelles de champignons, Aubergine, Mozzarella</div></div><div class="item-price">65</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Ravioli al Gamberi</div><div class="item-desc">Sauce crevettes, Gambas, Crème, Citrus, Parmesan</div></div><div class="item-price">85</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Gnocchi al Tartufo</div><div class="item-desc">Sauce blanche, Tartufato, Fromage, Parmesan</div></div><div class="item-price">70</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Gnocchi al 4 Formaggi</div><div class="item-desc">Sauce blanche, Fromage Ricotta fumée, Mozzarella, Fromage Bleu, Parmesan</div></div><div class="item-price">85</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PIZZE -->
+    <div class="menu-panel" id="panel-pizze">
+      <div class="menu-grid">
+        <div>
+          <div class="menu-category">
+            <h3 class="menu-category-title">Pizze</h3>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Margherita</div><div class="item-desc">Sauce tomate, Fromage Mozzarella</div></div><div class="item-price">59</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Tonno</div><div class="item-desc">Sauce tomate, Thon, Olives noires, Mozzarella</div></div><div class="item-price">69</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Vegetariana</div><div class="item-desc">Sauce tomate, Courgettes, Aubergines, Champignons, Poivrons verts, Mozzarella</div></div><div class="item-price">69</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Pepperoni</div><div class="item-desc">Sauce tomate, Pepperoni, Mozzarella</div></div><div class="item-price">75</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Quattro Formaggi</div><div class="item-desc">Sauce blanche, Ricotta fumée, Mozzarella, Fromage Bleu, Parmesan</div></div><div class="item-price">85</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Carbonara Bianca</div><div class="item-desc">Sauce blanche, Jambon de Dinde, Mozzarella</div></div><div class="item-price">85</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Napoletana</div><div class="item-desc">Sauce tomate, Anchois marinés, Mozzarella</div></div><div class="item-price">85</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Merguez e Funghi</div><div class="item-desc">Sauce tomate, Merguez, Champignons, Oignons</div></div><div class="item-price">89</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Carne e Funghi</div><div class="item-desc">Sauce tomate, Viande hachée, Champignons, Olives noires, Mozzarella</div></div><div class="item-price">89</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="menu-category">
+            <h3 class="menu-category-title">&nbsp;</h3>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Thai Fusion</div><div class="item-desc">Sauce Teriyaki, Gambas, Poulet, Courgettes, Carottes, Mozzarella</div></div><div class="item-price">89</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Caprino e Miele</div><div class="item-desc">Sauce blanche, Fromage de chèvre, Noix, Miel, Mozzarella</div></div><div class="item-price">95</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Quattro Stagioni Speciale</div><div class="item-desc">Sauce tomate, Viande hachée, Courgettes, Aubergines, Poivrons verts, Champignons, Poulet, Calamars, Gambas, Mozzarella</div></div><div class="item-price">95</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Tartufata</div><div class="item-desc">Sauce blanche, Tartufato, Champignons, Basilic, Mozzarella</div></div><div class="item-price">99</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Pollo Croccante</div><div class="item-desc">Sauce blanche, Poulet crispy, Crème cheese, Mozzarella</div></div><div class="item-price">115</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Frutti di Mare</div><div class="item-desc">Sauce tomate, Crevettes roses, Gambas, Calamars, Moules, Mozzarella</div></div><div class="item-price">125</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Stracciatella e Pomodoro</div><div class="item-desc">Sauce tomate, Burrata, Parmesan, Roquette, Pesto, Mozzarella</div></div><div class="item-price">125</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Burrata e Pomodoro</div><div class="item-desc">Sauce tomate, Burrata, Parmesan, Roquette, Pesto, Mozzarella</div></div><div class="item-price">145</div></div>
+          </div>
+          <div class="menu-category">
+            <h3 class="menu-category-title">Extras</h3>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Frites</div></div><div class="item-price">20</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Légumes</div></div><div class="item-price">20</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Purée</div></div><div class="item-price">20</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Risotto</div></div><div class="item-price">25</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Mozzarella Bufala</div></div><div class="item-price">25</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECONDI -->
+    <div class="menu-panel" id="panel-secondi">
+      <div class="menu-grid">
+        <div>
+          <div class="menu-category">
+            <h3 class="menu-category-title">Secondi Piatti</h3>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Pollo alla Parmigiana</div><div class="item-desc">Poulet pané, Spaghettis sauce tomate, Parmesan</div></div><div class="item-price">89</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Filetto di Merluzzo Impanato</div><div class="item-desc">Merlan pané, Mesclun de salade, Frites</div></div><div class="item-price">120</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Filetto di Manzo al Rosso</div><div class="item-desc">Filet rouge, Millassière de pommes de terre à la truffe noire</div></div><div class="item-price">130</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Filetto di Sogliola</div><div class="item-desc">Sole à la plancha, Mesclun de salade, Frites</div></div><div class="item-price">130</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Filetto di Manzo alla Milanese</div><div class="item-desc">Escalope de bœuf, Spaghettis sauce tomate, Parmesan</div></div><div class="item-price">150</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Osso Bucco</div><div class="item-desc">Osso bucco de bœuf cuit à basse température, Tagliatelles à l'ail</div></div><div class="item-price">250</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="menu-category">
+            <h3 class="menu-category-title">Risottos</h3>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Risotto al Pesto</div><div class="item-desc">Riz Arborio, Parmesan, Sauce blanche, Sauce Pesto</div></div><div class="item-price">80</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Risotto Pollo e Funghi</div><div class="item-desc">Sauce blanche, Poulet, Champignons, Parmesan, Sauce Pesto</div></div><div class="item-price">95</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Risotto al Tartufo Nero</div><div class="item-desc">Risotto Arborio, Tartufato, Sauce Pesto, Parmesan, Sauce blanche</div></div><div class="item-price">95</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Risotto Venere</div><div class="item-desc">Risotto Venere, Gambas, Crevettes, Parmesan, Sauce blanche</div></div><div class="item-price">120</div></div>
+          </div>
+          <div class="menu-category">
+            <h3 class="menu-category-title">Dolci</h3>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Tarte au Citron</div></div><div class="item-price">45</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Fondant au Chocolat</div></div><div class="item-price">45</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Opera Classique</div></div><div class="item-price">45</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Crème Brûlée</div></div><div class="item-price">45</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Forêt Noire</div></div><div class="item-price">50</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Tiramisu</div></div><div class="item-price">50</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Banoffie Pie</div></div><div class="item-price">50</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">San Sebastian</div></div><div class="item-price">60</div></div>
+            <div class="menu-item"><div class="item-info"><div class="item-name">Café Gourmand</div></div><div class="item-price">60</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DOLCI redirected to breakfast -->
+    <div class="menu-panel" id="panel-dolci">
+      <div style="text-align:center;padding:3rem 0;">
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--muted);">See our full drinks & breakfast menus below ↓</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BREAKFAST -->
+<section style="background:var(--dark);color:var(--cream);padding:8rem 0;" id="breakfast">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label" style="color:var(--terracotta-light)">Morning</p>
+      <h2 class="section-title" style="color:var(--cream)">Petits Déjeuners</h2>
+      <p class="breakfast-intro" style="color:rgba(250,246,240,0.5)">* Thé à la menthe, Tisane, Café, Café Americano, Café au lait, Café Crème, Chocolat Chaud</p>
+    </div>
+    <div class="menu-grid" style="gap:0;">
+      <div>
+        <div class="menu-category" style="border-bottom-color:rgba(255,255,255,0.06)">
+          <div class="menu-item" style="border-bottom-color:rgba(255,255,255,0.06)"><div class="item-info"><div class="item-name">Le Parisien</div><div class="item-desc" style="color:rgba(250,246,240,0.5)">Corbeille de mini-viennoiseries, Yaourt, Jus d'orange frais, Boisson chaude au choix*</div></div><div class="item-price">39</div></div>
+          <div class="menu-item" style="border-bottom-color:rgba(255,255,255,0.06)"><div class="item-info"><div class="item-name">Le Beldi</div><div class="item-desc" style="color:rgba(250,246,240,0.5)">Assortiment marocain (Msemen, Harcha, Baghrir), Accompagnements (Beurre, Miel, Jam), Olives, Yaourt, Jus d'orange frais, Boisson chaude au choix*</div></div><div class="item-price">45</div></div>
+          <div class="menu-item" style="border-bottom-color:rgba(255,255,255,0.06)"><div class="item-info"><div class="item-name">Le Continental</div><div class="item-desc" style="color:rgba(250,246,240,0.5)">2 œufs au choix, Corbeille de pain pistolet, Yaourt, Jus d'orange frais, Boisson chaude au choix*</div></div><div class="item-price">45</div></div>
+          <div class="menu-item" style="border-bottom-color:rgba(255,255,255,0.06)"><div class="item-info"><div class="item-name">Le Fassi</div><div class="item-desc" style="color:rgba(250,246,240,0.5)">2 œufs au khlie, Corbeille de pain pistolet, Olives, Yaourt, Jus d'orange frais, Boisson chaude au choix*</div></div><div class="item-price">55</div></div>
+          <div class="menu-item" style="border-bottom-color:rgba(255,255,255,0.06)"><div class="item-info"><div class="item-name">L'Espagnol</div><div class="item-desc" style="color:rgba(250,246,240,0.5)">Pain complet grillé, Tomates, Fromage Manchego, Tapenade, Yaourt, Jus d'orange frais, Boisson chaude au choix*</div></div><div class="item-price">59</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="menu-category" style="border-bottom-color:rgba(255,255,255,0.06)">
+          <div class="menu-item" style="border-bottom-color:rgba(255,255,255,0.06)"><div class="item-info"><div class="item-name">L'Américain</div><div class="item-desc" style="color:rgba(250,246,240,0.5)">2 œufs au choix, Pancakes, Tomates cerises, Compote, Champignons, Yaourt, Jus d'orange frais, Boisson chaude au choix*</div></div><div class="item-price">59</div></div>
+          <div class="menu-item" style="border-bottom-color:rgba(255,255,255,0.06)"><div class="item-info"><div class="item-name">Le Healthy</div><div class="item-desc" style="color:rgba(250,246,240,0.5)">Tranche de pain gratiné, Avocat, 2 œufs pochés, Chia pudding, Yaourt, Jus d'orange frais, Boisson chaude au choix*</div></div><div class="item-price">59</div></div>
+          <div class="menu-item" style="border-bottom-color:rgba(255,255,255,0.06)"><div class="item-info"><div class="item-name">Le Gourmand</div><div class="item-desc" style="color:rgba(250,246,240,0.5)">Corbeille de pain pistolet et mini-viennoiseries, 2 œufs au choix, Accompagnements (Beurre, Miel, Jam), Yaourt, Jus d'orange frais, Boisson chaude au choix*</div></div><div class="item-price">69</div></div>
+        </div>
+        <div class="menu-category" style="border-bottom-color:rgba(255,255,255,0.06)">
+          <h3 class="menu-category-title" style="color:var(--terracotta-light)">Breakfast Extras</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+            <div class="menu-item" style="border-bottom-color:rgba(255,255,255,0.06)"><div class="item-info"><div class="item-name" style="font-size:0.82rem">Fromage</div></div><div class="item-price" style="font-size:0.95rem">5</div></div>
+            <div class="menu-item" style="border-bottom-color:rgba(255,255,255,0.06)"><div class="item-info"><div class="item-name" style="font-size:0.82rem">Beurre</div></div><div class="item-price" style="font-size:0.95rem">5</div></div>
+            <div class="menu-item" style="border-bottom-color:rgba(255,255,255,0.06)"><div class="item-info"><div class="item-name" style="font-size:0.82rem">Miel</div></div><div class="item-price" style="font-size:0.95rem">5</div></div>
+            <div class="menu-item" style="border-bottom-color:rgba(255,255,255,0.06)"><div class="item-info"><div class="item-name" style="font-size:0.82rem">Msehen</div></div><div class="item-price" style="font-size:0.95rem">5</div></div>
+            <div class="menu-item" style="border-bottom-color:rgba(255,255,255,0.06)"><div class="item-info"><div class="item-name" style="font-size:0.82rem">Harcha</div></div><div class="item-price" style="font-size:0.95rem">5</div></div>
+            <div class="menu-item" style="border-bottom-color:rgba(255,255,255,0.06)"><div class="item-info"><div class="item-name" style="font-size:0.82rem">Baghrir</div></div><div class="item-price" style="font-size:0.95rem">5</div></div>
+            <div class="menu-item" style="border-bottom-color:rgba(255,255,255,0.06)"><div class="item-info"><div class="item-name" style="font-size:0.82rem">Ahlou</div></div><div class="item-price" style="font-size:0.95rem">7</div></div>
+            <div class="menu-item" style="border-bottom-color:rgba(255,255,255,0.06)"><div class="item-info"><div class="item-name" style="font-size:0.82rem">Confiture, Beurre, Miel</div></div><div class="item-price" style="font-size:0.95rem">10</div></div>
+            <div class="menu-item" style="border-bottom-color:rgba(255,255,255,0.06)"><div class="item-info"><div class="item-name" style="font-size:0.82rem">Omelette Nature</div></div><div class="item-price" style="font-size:0.95rem">20</div></div>
+            <div class="menu-item" style="border-bottom-color:rgba(255,255,255,0.06)"><div class="item-info"><div class="item-name" style="font-size:0.82rem">Omelette Fromage</div></div><div class="item-price" style="font-size:0.95rem">25</div></div>
+            <div class="menu-item" style="border-bottom-color:rgba(255,255,255,0.06)"><div class="item-info"><div class="item-name" style="font-size:0.82rem">Omelette Végétarienne</div></div><div class="item-price" style="font-size:0.95rem">30</div></div>
+            <div class="menu-item" style="border-bottom-color:rgba(255,255,255,0.06)"><div class="item-info"><div class="item-name" style="font-size:0.82rem">Omelette Khlie</div></div><div class="item-price" style="font-size:0.95rem">35</div></div>
+            <div class="menu-item" style="border-bottom-color:rgba(255,255,255,0.06)"><div class="item-info"><div class="item-name" style="font-size:0.82rem">Tartine d'avocat Œuf poché</div></div><div class="item-price" style="font-size:0.95rem">35</div></div>
+            <div class="menu-item" style="border-bottom-color:rgba(255,255,255,0.06)"><div class="item-info"><div class="item-name" style="font-size:0.82rem">Assiette de Merguez 120g</div></div><div class="item-price" style="font-size:0.95rem">35</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DRINKS -->
+<section class="menu-section" id="drinks">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Boissons</p>
+      <h2 class="section-title">Drinks</h2>
+    </div>
+    <div class="menu-grid">
+      <div>
+        <div class="menu-category">
+          <h3 class="menu-category-title">Boissons Chaudes</h3>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Café Expresso</div></div><div class="item-price">20</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Café Americain</div></div><div class="item-price">20</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Thé Vert Marocain</div></div><div class="item-price">20</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Infusion</div></div><div class="item-price">20</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Café au Lait</div></div><div class="item-price">25</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Café Crème</div></div><div class="item-price">25</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Cappuccino</div></div><div class="item-price">30</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Chocolat Chaud à l'Ancienne</div></div><div class="item-price">30</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Double Expresso</div></div><div class="item-price">30</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Infusion Tchaba</div></div><div class="item-price">35</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Latte Macchiato</div></div><div class="item-price">35</div></div>
+        </div>
+        <div class="menu-category">
+          <h3 class="menu-category-title">Jus Frais</h3>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Jus d'Orange</div></div><div class="item-price">30</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Jus de Citron</div></div><div class="item-price">30</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Jus de Betterave</div></div><div class="item-price">35</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Jus de Carotte</div></div><div class="item-price">35</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Jus de Banane</div></div><div class="item-price">40</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Jus de Fraise</div></div><div class="item-price">40</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Jus d'Avocat</div></div><div class="item-price">45</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Jus de Mangue</div></div><div class="item-price">45</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Jus d'Ananas</div></div><div class="item-price">45</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Panaché</div></div><div class="item-price">45</div></div>
+        </div>
+        <div class="menu-category">
+          <h3 class="menu-category-title">Smoothies</h3>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Menthe Citron</div></div><div class="item-price">50</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Mangue Citron</div></div><div class="item-price">50</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Ananas Coco</div></div><div class="item-price">50</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Citron Gingembre</div></div><div class="item-price">50</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Fruits des Bois</div></div><div class="item-price">50</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Poire Myrtille</div></div><div class="item-price">50</div></div>
+        </div>
+        <div class="menu-category">
+          <h3 class="menu-category-title">Milkshakes</h3>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Milkshake Fraise</div></div><div class="item-price">50</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Milkshake Vanille</div></div><div class="item-price">50</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Milkshake Nutella</div></div><div class="item-price">55</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Milkshake Coffee</div></div><div class="item-price">55</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Milkshake Oreo</div></div><div class="item-price">55</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Milkshake Banane</div></div><div class="item-price">55</div></div>
+        </div>
+        <div class="menu-category">
+          <h3 class="menu-category-title">Iced Latte</h3>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Ice Americano</div></div><div class="item-price">25</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Spanish Ice Latte</div></div><div class="item-price">30</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Caramel Ice Latte</div></div><div class="item-price">35</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Nutella Ice Latte</div></div><div class="item-price">35</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Pistachio Ice Latte</div></div><div class="item-price">35</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="menu-category">
+          <h3 class="menu-category-title">Mocktails Signature</h3>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Mojito Classique</div><div class="item-desc">Jus de Citron, Menthe, Eau Pétillante</div></div><div class="item-price">40</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Mojito Fruits Rouges</div><div class="item-desc">Jus de Cranberry, Jus de Citron, Menthe, Eau Pétillante</div></div><div class="item-price">40</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Mojito Passion</div><div class="item-desc">Jus d'Ananas, Jus de la Passion, Menthe, Eau Pétillante</div></div><div class="item-price">40</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Apple Mojito</div><div class="item-desc">Jus de pomme, Jus de citron, Eau Pétillante</div></div><div class="item-price">40</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Pina Colada</div><div class="item-desc">Jus d'Ananas, Coco, Lait de Coco</div></div><div class="item-price">45</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Diagonal Fraîcheur</div><div class="item-desc">Jus d'Ananas, Fraise, Lait de Coco</div></div><div class="item-price">45</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Pop Star Martini</div><div class="item-desc">Jus d'Ananas, Jus de la Passion, Jus de Citrus, Eau Pétillante</div></div><div class="item-price">45</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Fruits Rouge</div><div class="item-desc">Jus de Cranberry, Jus de Citron, Purée de Myrtilles</div></div><div class="item-price">45</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Mocktail Romance</div><div class="item-desc">Jus et Purée de Fruits Rouges, Jus de citron</div></div><div class="item-price">45</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Mocktail Eve</div><div class="item-desc">Jus de pomme, Citron, Purée de banane, Sirop d'orgeat</div></div><div class="item-price">45</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Moscow Mule</div><div class="item-desc">Gingembre, Eau pétillante, Jus de citron, Cannelle bois</div></div><div class="item-price">45</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Diagonal Sangria</div><div class="item-desc">Jus de raisin, Orange, Pêche, Citron</div></div><div class="item-price">45</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Diagonal Ice Tea</div><div class="item-desc">Thé noir, Jus de citron, Purée de fruits de passion</div></div><div class="item-price">45</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Virgin Colada</div><div class="item-desc">Jus d'ananas, Purée de Passion ou Purée de Coco</div></div><div class="item-price">45</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Mocktail Healty — Do It Yourself</div><div class="item-desc">Orange, Citron, Ananas, Purée au choix</div></div><div class="item-price">45</div></div>
+        </div>
+        <div class="menu-category">
+          <h3 class="menu-category-title">Boissons Froides</h3>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Sidi Ali 50cl / 75cl</div></div><div class="item-price">15 / 25</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Oulmes 25cl / 75cl</div></div><div class="item-price">15 / 25</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Aqua Panna 25cl / 50cl / 75cl</div></div><div class="item-price">25 / 40 / 55</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">San Pellegrino 50cl / 75cl</div></div><div class="item-price">40 / 55</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Sodas</div></div><div class="item-price">25</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Bière sans Alcool</div></div><div class="item-price">30</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Red Bull</div></div><div class="item-price">45</div></div>
+          <div class="menu-item"><div class="item-info"><div class="item-name">Ginger Beer</div></div><div class="item-price">45</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO / VISIT -->
+<section class="info-section" id="visit">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label" style="color:var(--terracotta-light)">Find Us</p>
+      <h2 class="section-title" style="color:var(--cream)">Visit Us</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-card reveal reveal-delay-1">
+        <div class="info-icon">📍</div>
+        <h3>Address</h3>
+        <address>
+          P38V+59J, Gueznaia<br>
+          Tangier 90090<br>
+          Morocco
+        </address>
+      </div>
+      <div class="info-card reveal reveal-delay-2">
+        <div class="info-icon">🕐</div>
+        <h3>Opening Hours</h3>
+        <div class="hours-row"><span class="hours-day">Every day</span><span class="hours-time">7:00 AM – 6:00 PM</span></div>
+        <p style="margin-top:1rem;font-size:0.8rem;color:rgba(250,246,240,0.4)">Open 7 days a week including weekends and public holidays.</p>
+      </div>
+      <div class="info-card reveal reveal-delay-3">
+        <div class="info-icon">📞</div>
+        <h3>Reservations</h3>
+        <p>
+          <a href="tel:0670062229" style="color:var(--terracotta-light);font-size:1.1rem;text-decoration:none;font-family:'Cormorant Garamond',serif;">06 70 06 22 29</a>
+        </p>
+        <p style="margin-top:1rem;">Call us to reserve your table or inquire about private dining and events.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Terra <span>Cotta</span></div>
+  <p>Italian Restaurant · Tangier, Morocco</p>
+  <p>© 2026 Terra Cotta. All rights reserved.</p>
+</footer>
+
+<script>
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Menu tabs
+  function showPanel(id) {
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
